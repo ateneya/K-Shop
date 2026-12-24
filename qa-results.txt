@@ -1,0 +1,44 @@
+Linux 3.12.16 Flask 3.1.3 Playwright 1.62.0
+test_01_short_password (__main__.Server.test_01_short_password) ... ok
+test_02_min_password (__main__.Server.test_02_min_password) ... ok
+test_03_duplicate (__main__.Server.test_03_duplicate) ... ok
+test_04_email (__main__.Server.test_04_email) ... ok
+test_05_guest (__main__.Server.test_05_guest) ... ok
+test_06_remove_last (__main__.Server.test_06_remove_last) ... ok
+test_07_limit (__main__.Server.test_07_limit) ... ok
+test_08_order (__main__.Server.test_08_order) ... ok
+test_09_empty (__main__.Server.test_09_empty) ... ok
+test_10_price (__main__.Server.test_10_price) ... ok
+test_11_history (__main__.Server.test_11_history) ... ok
+test_12_merge (__main__.Server.test_12_merge) ... ok
+Chromium 158.0.8127.0
+test_13_catalog (__main__.Web.test_13_catalog) ... ok
+test_14_search (__main__.Web.test_14_search) ... ok
+test_15_filter (__main__.Web.test_15_filter) ... ok
+test_16_sort (__main__.Web.test_16_sort) ... ok
+test_17_reset (__main__.Web.test_17_reset) ... ok
+test_18_mobile (__main__.Web.test_18_mobile) ... ok
+test_19_limit_notice (__main__.Web.test_19_limit_notice) ... FAIL
+test_20_duplicate_filter (__main__.Web.test_20_duplicate_filter) ... All products buttons: 2 visible: ['Пенал']
+FAIL
+
+======================================================================
+FAIL: test_19_limit_notice (__main__.Web.test_19_limit_notice)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qa_suite.py", line 159, in test_19_limit_notice
+    self.assertRegex(p.inner_text("dialog"), "(?i)лимит|не более|максимум|огранич|превыш|сокращ|уменьш")
+AssertionError: Regex didn't match: '(?i)лимит|не более|максимум|огранич|превыш|сокращ|уменьш' not found in 'Корзина\n×\nКружка «Код»\n−\n99\n+\n58\xa0410 ₽\n×\nИтого\n58\xa0410 ₽\n\nУчебный заказ без оплаты и доставки.\n\nОформить заказ'
+
+======================================================================
+FAIL: test_20_duplicate_filter (__main__.Web.test_20_duplicate_filter)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "qa_suite.py", line 172, in test_20_duplicate_filter
+    self.assertEqual(buttons.count(), 1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 20 tests in 4.877s
+
+FAILED (failures=2)
