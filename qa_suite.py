@@ -86,6 +86,17 @@ class Server(unittest.TestCase):
         self.assertEqual([x["qty"] for x in state["cart"]], [2])
 
 
+    def test_21_exact_limit(self):
+        post = account("exact")
+        for _ in range(98):
+            post("cart", id=2, delta=1)
+        post("logout")
+        post("cart", id=2, delta=1)
+        state = post("login", email="exact@example.org", password="demo-1234")
+        self.assertEqual(state["cart"][0]["qty"], 99)
+        self.assertEqual(state["limited"], [])
+
+
 class Web(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -154,7 +165,7 @@ class Web(unittest.TestCase):
         p.fill('[name="password"]', "demo-1234")
         p.click("form button")
         p.wait_for_selector('dialog [data-act="plus"]')
-        p.locator("dialog").screenshot(path="QA-01.png")
+        p.locator("dialog").screenshot(path="fixed-01.png")
         self.assertEqual(p.inner_text("#count"), "99")
         self.assertRegex(p.inner_text("dialog"), "(?i)лимит|не более|максимум|огранич|превыш|сокращ|уменьш")
 
@@ -165,11 +176,14 @@ class Web(unittest.TestCase):
         self.addCleanup(post, "remove", id=pid)
         self.p.reload()
         self.p.wait_for_selector('article:has-text("Пенал")')
-        buttons = self.p.locator("#categories button").filter(has_text="Все товары")
+        buttons = self.p.get_by_role("button", name="Все товары", exact=True)
         buttons.last.click()
-        self.p.screenshot(path="QA-02.png")
+        self.p.screenshot(path="fixed-02.png")
         print("All products buttons:", buttons.count(), "visible:", self.titles(), flush=True)
         self.assertEqual(buttons.count(), 1)
+        self.assertEqual(len(self.titles()), 4)
+        self.p.get_by_role("button", name="Категория «Все товары»", exact=True).click()
+        self.assertEqual(self.titles(), ["Пенал"])
 
 
 if __name__ == "__main__":

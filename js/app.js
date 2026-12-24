@@ -75,6 +75,15 @@ function buy(p) {
   );
 }
 
+function categoryOptions() {
+  return [null, ...new Set(state.products.map((x) => x.category))];
+}
+
+function categoryLabel(name) {
+  if (name === null) return "Все товары";
+  return name.toLowerCase() === "все товары" ? "Категория «" + name + "»" : name;
+}
+
 function render() {
   $("#username").textContent = state.user?.name || "Войти";
   $("#count").textContent = state.cart.reduce((n, x) => n + x.qty, 0);
@@ -84,7 +93,7 @@ function render() {
     .map((x, i) =>
       button(
         "filter",
-        escapeHTML(x ?? "Все товары"),
+        escapeHTML(categoryLabel(x)),
         x === category ? "active" : "",
         i,
       ),
@@ -224,6 +233,10 @@ document.addEventListener("submit", (e) => {
       $("#sort").value = "new";
       reset();
       message("Товар добавлен");
+    } else if (state.limited?.length) {
+      basket();
+      message("При объединении корзин превышен лимит. Оставлено по 99 шт. для товаров: " +
+        state.limited.join(", ") + ".");
     } else if (returnToCart) basket();
     else {
       dialog.close();
@@ -245,7 +258,7 @@ document.addEventListener("click", (e) => {
       reset();
       break;
     case "filter":
-      category = [null, ...new Set(state.products.map((x) => x.category))][id];
+      category = categoryOptions()[id];
       render();
       break;
     case "account":
