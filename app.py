@@ -107,7 +107,7 @@ def snapshot():
         orders.append(dict(row, items=[dict(x) for x in items]))
     products = [dict(x) for x in g.db.execute("SELECT * FROM products ORDER BY id")]
     return jsonify(user=dict(user) if user else None, products=products, cart=contents(),
-                   orders=orders, token=session["csrf"])
+                   orders=orders, token=session["csrf"], limited=getattr(g, "limited", []))
 
 
 def field(name, limit, required=True):
@@ -115,6 +115,22 @@ def field(name, limit, required=True):
     if (required and not value) or len(value) > limit:
         raise ValueError("Проверьте заполнение полей.")
     return value
+
+
+def merge_cart(db, guest, account):
+    """Return only the products whose combined quantity exceeds the cap."""
+    limit = 99
+    rows = db.execute("""
+        SELECT p.title FROM cart a
+        JOIN cart b ON a.product = b.product
+        JOIN products p ON p.id = a.product
+        WHERE a.basket = ? AND b.basket = ? AND a.qty + b.qty > ?
+        ORDER BY p.id""", (guest, account, limit)).fetchall()
+    db.execute("""INSERT INTO cart SELECT ?,product,qty FROM cart WHERE basket=?
+                  ON CONFLICT(basket,product) DO UPDATE SET qty=min(?,qty+excluded.qty)""",
+               (account, guest, limit))
+    db.execute("DELETE FROM cart WHERE basket=?", (guest,))
+    return [row["title"] for row in rows]
 
 
 def authenticate(action):
@@ -136,10 +152,9 @@ def authenticate(action):
         if not user or not check_password_hash(user["password_hash"], password):
             raise ValueError("Неверная почта или пароль.")
         uid = user["id"]
-    db.execute("""INSERT INTO cart SELECT ?,product,qty FROM cart WHERE basket=?
-                  ON CONFLICT(basket,product) DO UPDATE SET qty=min(99,qty+excluded.qty)""",
-               ("u" + str(uid), session["guest"]))
-    db.execute("DELETE FROM cart WHERE basket=?", (session["guest"],))
+    if not db.in_transaction:
+        db.execute("BEGIN IMMEDIATE")
+    g.limited = merge_cart(db, session["guest"], "u" + str(uid))
     session.clear()
     session.update(uid=uid, csrf=secrets.token_urlsafe(), guest=secrets.token_hex(16))
 
