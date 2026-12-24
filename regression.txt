@@ -1,0 +1,46 @@
+Linux 3.12.16 Flask 3.1.3 Playwright 1.62.0
+test_01_short_password (__main__.Server.test_01_short_password) ... ok
+test_02_min_password (__main__.Server.test_02_min_password) ... ok
+test_03_duplicate (__main__.Server.test_03_duplicate) ... ok
+test_04_email (__main__.Server.test_04_email) ... ok
+test_05_guest (__main__.Server.test_05_guest) ... ok
+test_06_remove_last (__main__.Server.test_06_remove_last) ... ok
+test_07_limit (__main__.Server.test_07_limit) ... ok
+test_08_order (__main__.Server.test_08_order) ... ok
+test_09_empty (__main__.Server.test_09_empty) ... ok
+test_10_price (__main__.Server.test_10_price) ... ok
+test_11_history (__main__.Server.test_11_history) ... ok
+test_12_merge (__main__.Server.test_12_merge) ... ok
+test_21_exact_limit (__main__.Server.test_21_exact_limit) ... ok
+Chromium 158.0.8127.0
+test_13_catalog (__main__.Web.test_13_catalog) ... ok
+test_14_search (__main__.Web.test_14_search) ... ok
+test_15_filter (__main__.Web.test_15_filter) ... ok
+test_16_sort (__main__.Web.test_16_sort) ... ok
+test_17_reset (__main__.Web.test_17_reset) ... ok
+test_18_mobile (__main__.Web.test_18_mobile) ... ok
+test_19_limit_notice (__main__.Web.test_19_limit_notice) ... ok
+test_20_duplicate_filter (__main__.Web.test_20_duplicate_filter) ... All products buttons: 1 visible: ['Наушники AirSound', 'Кружка «Код»', 'Рюкзак Urban', 'Пенал']
+ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 6.354s
+
+OK
+test_no_session (__main__.ShopTests.test_no_session) ... ok
+test_orders (__main__.ShopTests.test_orders) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.442s
+
+OK
+test_1_order (__main__.Practice.test_1_order) ... ok
+test_2_bad_email (__main__.Practice.test_2_bad_email) ... ok
+test_3_quantity (__main__.Practice.test_3_quantity) ... ok
+test_4_merge (__main__.Practice.test_4_merge) ... ok
+test_5_history (__main__.Practice.test_5_history) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.855s
+
+OK
