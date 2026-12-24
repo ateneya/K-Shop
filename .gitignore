@@ -1,0 +1,22 @@
+# Системные и служебные файлы
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Редакторы
+.vscode/
+.idea/
+
+# Зависимости и сборка (на будущее)
+node_modules/
+dist/
+build/
+
+# Логи
+*.log
+.vscode/edge-profile/
+.vscode/chrome-profile/
+
+.venv/
+__pycache__/
+instance/

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf" content="{{ token }}" />
+    <title>K'Shop — интернет-магазин</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <script defer src="/js/app.js"></script>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="bag" viewBox="0 0 24 24">
+        <path d="M4 7h16l1 14H3zM8 9V6a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="user" viewBox="0 0 24 24">
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4 21a8 7 0 0 1 16 0" />
+      </symbol>
+      <symbol id="search" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </symbol>
+      <symbol id="cart" viewBox="0 0 24 24">
+        <path d="M2 3h3l3 13h11l3-10H6M10 20h.1m7.9 0h.1" />
+        <circle cx="10" cy="20" r="1" />
+        <circle cx="18" cy="20" r="1" />
+      </symbol>
+    </svg>
+    <header>
+      <nav>
+        <a href="/" class="logo"><i>K</i>K'Shop</a>
+        <label class="search"
+          ><svg><use href="#search" /></svg
+          ><input
+            id="query"
+            type="search"
+            placeholder="Поиск по каталогу"
+            aria-label="Поиск по каталогу"
+        /></label>
+        <button data-act="account">
+          <svg><use href="#user" /></svg><span id="username">Войти</span>
+        </button>
+        <button data-act="basket" aria-label="Корзина" class="dark">
+          <svg><use href="#cart" /></svg><span>Корзина</span><b id="count">0</b>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="art"><img src="/img/0.webp" alt="Наушники AirSound" /></div>
+        <small>Выбор недели</small>
+        <h1>AirSound</h1>
+        <p>Беспроводные наушники с шумоподавлением</p>
+        <button data-act="detail" data-id="1" class="yellow">
+          Смотреть товар
+          <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></svg>
+        </button>
+      </section>
+      <div class="row heading">
+        <h2>Каталог <sup id="amount"></sup></h2>
+        <select id="sort" aria-label="Сортировка">
+          <option value="0">По умолчанию</option>
+          <option value="1">Сначала дешевле</option>
+          <option value="-1">Сначала дороже</option>
+          <option value="new">Новинки</option>
+        </select>
+      </div>
+      <div id="categories"></div>
+      <div id="grid" aria-live="polite">Загрузка каталога…</div>
+    </main>
+    <dialog aria-labelledby="modalTitle">
+      <div class="row">
+        <h2 id="modalTitle"></h2>
+        <button class="close" data-act="close" aria-label="Закрыть">×</button>
+      </div>
+      <div id="body"></div>
+      <div id="error" role="alert"></div>
+    </dialog>
+    <p id="notice" role="status" hidden></p>
+  </body>
+</html>
